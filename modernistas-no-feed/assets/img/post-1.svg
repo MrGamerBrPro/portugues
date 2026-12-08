@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-label="Ilustração: moldura com silhueta e as datas 1918 e 2022">
+  <!-- Post 1 · Quem foi Lygia Fagundes Telles? (ilustração substituível) -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4EBDD"/><stop offset="1" stop-color="#E1CFB4"/>
+    </linearGradient>
+    <linearGradient id="w" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8C2A3C"/><stop offset="1" stop-color="#4E1120"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="1000" fill="url(#g)"/>
+  <g opacity=".08" stroke="#151313">
+    <path d="M0 120 H1000 M0 240 H1000 M0 360 H1000 M0 480 H1000 M0 600 H1000 M0 720 H1000 M0 840 H1000"/>
+  </g>
+  <!-- moldura oval -->
+  <ellipse cx="500" cy="430" rx="250" ry="310" fill="url(#w)"/>
+  <ellipse cx="500" cy="430" rx="225" ry="285" fill="none" stroke="#E7D3B3" stroke-width="3"/>
+  <!-- silhueta genérica (não é retrato) -->
+  <g fill="#F4EBDD">
+    <circle cx="515" cy="330" r="88"/>
+    <circle cx="585" cy="270" r="44"/>
+    <path d="M470 400 Q500 470 540 410 L560 520 Q660 545 700 640 Q620 720 500 720 Q380 720 300 640 Q340 545 440 520 Z"/>
+  </g>
+  <text x="500" y="845" text-anchor="middle" font-family="Georgia, serif" font-size="64" fill="#151313" font-style="italic">Quem foi Lygia?</text>
+  <text x="500" y="915" text-anchor="middle" font-family="Georgia, serif" font-size="30" letter-spacing="10" fill="#6E1A2B">SÃO PAULO · 1918 – 2022</text>
+</svg>
