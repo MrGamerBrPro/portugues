@@ -1,448 +1,501 @@
 <!DOCTYPE html>
-<html lang="pt-BR" data-theme="light">
+<html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Modernistas no Feed · @lygiafagundes.telles</title>
-  <meta name="description" content="Se a literatura tivesse Instagram: perfil interativo sobre Lygia Fagundes Telles e o conto As Formigas. Grupo 7 · Informática.">
-  <meta name="theme-color" content="#6E1A2B">
-  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-  <!-- Fontes (se estiver offline, o site usa fontes do sistema automaticamente) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venha ver o pôr do sol</title>
+<meta name="claude:search" content="Perfil literário fictício de Lygia Fagundes Telles que imita a interface do Instagram, com barra lateral, destaques, grade de publicações, stories, reels e mensagens. O visitante abre posts com comentários, desliza um carrossel de análise do conto Venha ver o pôr do sol, joga um quiz em que o céu escurece e assiste a um reel roteirizado. Trabalho escolar com ilustrações de pôr do sol em vinho e laranja.">
+<meta name="description" content="Perfil literário fictício de Lygia Fagundes Telles sobre o conto Venha ver o pôr do sol. Trabalho do Grupo 7 de Informática.">
+<meta property="og:title" content="Venha ver o pôr do sol · Lygia Fagundes Telles">
+<meta property="og:description" content="Experiência literária digital do Grupo 7 de Informática: perfil, stories, reels, análise e quiz sobre o conto.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE a réplica fiel de um app de rede social, em modo escuro, com o entardecer do conto dentro das publicações
+   IDEA o perfil de Instagram da autora: barra lateral, cabeçalho, destaques, abas, grade; tudo abre como no app
+   PICTURE a grade de publicações desenhadas (ladeira, árvore, cemitério, sol baixo) e os visualizadores de post, story e reel
+   COLOUR preto do app #000, superfícies #121212 e #262626, texto #f5f5f5, cinza #a8a8a8; laranja do pôr do sol #e8742a no lugar do azul; vinho e creme nas artes
+   TYPE fonte de sistema na interface, como o app; Cormorant Garamond só dentro das artes
+   LAYOUT computador: barra lateral fixa e coluna de 935px; celular: barra superior, perfil compacto e barra inferior de abas */
+:root{color-scheme:dark;--bg:#000;--el:#121212;--el2:#262626;--line:#262626;--ink:#f5f5f5;--mut:#a8a8a8;--acc:#e8742a;--acc2:#f2b266;--link:#f6c592;--wine:#4a0f17;--cream:#f3e7d3}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+a{color:var(--link);text-decoration:none}
+img{max-width:100%;display:block}
+p{margin:0 0 .7em}
+.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;letter-spacing:-.01em}
+:focus-visible{outline:2px solid var(--acc2);outline-offset:2px;border-radius:6px}
+.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vbadge{width:16px;height:16px;flex:none;vertical-align:-3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 16px;border-radius:8px;background:var(--el2);font-weight:600;font-size:14px;white-space:nowrap;transition:background .15s}
+.btn:hover{background:#363636}
+.btn.pri{background:var(--acc);color:#140904}.btn.pri:hover{background:#f08a45}
+.mut{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
 
-<!-- =========================================================
-     SPRITE DE ÍCONES (SVG). Use: <svg class="ico"><use href="#i-nome"/></svg>
-     ========================================================= -->
-<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
-  <symbol id="i-layers" viewBox="0 0 24 24"><rect x="7" y="3" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M17 21H6a3 3 0 0 1-3-3V7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-  <symbol id="i-reels" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 8h18M8 3l3 5M14 3l3 5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 11.5v6l5-3z" fill="currentColor"/></symbol>
-  <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17" r="1.1" fill="currentColor"/></symbol>
-  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10 10h4v4h-4z" fill="currentColor"/></symbol>
-  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8 3.6 4.5 7.1 4.5c2 0 3.4 1.1 4.9 3 1.5-1.9 2.9-3 4.9-3 3.5 0 5.6 3.5 4.4 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-  <symbol id="i-heart-fill" viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.5 8 3.6 4.5 7.1 4.5c2 0 3.4 1.1 4.9 3 1.5-1.9 2.9-3 4.9-3 3.5 0 5.6 3.5 4.4 6.8-1.8 4.6-9.3 9.2-9.3 9.2z" fill="currentColor"/></symbol>
-  <symbol id="i-comment" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.2-4.2A8.5 8.5 0 1 1 20.5 12z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21.5 2.5 10 14M21.5 2.5 14.5 21.5 10 14 2.5 9.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-  <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-  <symbol id="i-bookmark-fill" viewBox="0 0 24 24"><path d="M19 21l-7-5-7 5V4.5A1.5 1.5 0 0 1 6.5 3h11A1.5 1.5 0 0 1 19 4.5z" fill="currentColor"/></symbol>
-  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
-  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z" fill="currentColor"/></symbol>
-  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.7" fill="currentColor"/><circle cx="12" cy="12" r="1.7" fill="currentColor"/><circle cx="19" cy="12" r="1.7" fill="currentColor"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-verified" viewBox="0 0 24 24"><path d="M12 2l2.4 1.8 3-.2 1 2.8 2.6 1.6-.8 2.9 1.2 2.8-2.4 1.8-.4 3-3 .5-2 2.3L12 20.3 9.3 21.5l-2-2.3-3-.5-.4-3L1.5 14l1.2-2.8-.8-2.9 2.6-1.6 1-2.8 3 .2z" fill="currentColor"/><path d="M8 12.2l2.7 2.6L16.2 9.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-  <symbol id="i-message" viewBox="0 0 24 24"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5v9a2.5 2.5 0 0 1-2.5 2.5H9l-5 4V5.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
-  <symbol id="i-user-plus" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 20.5c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5M19 8v6M16 11h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5.5C6 4 9 4 12 6c3-2 6-2 9-.5V19c-3-1.5-6-1.5-9 .5-3-2-6-2-9-.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 6v13.5" stroke="currentColor" stroke-width="1.8"/></symbol>
-  <symbol id="i-feather" viewBox="0 0 24 24"><path d="M20 4c-6 0-12 4-13.5 12L4 20M7 15c4 0 8-2 10-6M9 11h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="currentColor"/></symbol>
-  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-  <symbol id="i-ant" viewBox="0 0 40 24"><g fill="currentColor" stroke="currentColor"><ellipse cx="7" cy="12" rx="5" ry="4"/><ellipse cx="16" cy="12" rx="4" ry="3.5"/><ellipse cx="28" cy="12" rx="8" ry="6"/><path d="M14 15l-5 7M16 15l1 8M18 15l6 7M14 9l-5-7M16 9l1-8M18 9l6-7M3 9 0 3M3 15l-3 6" stroke-width="1.5" fill="none"/></g></symbol>
-  <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z" fill="currentColor"/></symbol>
-</svg>
+<!-- BARRA LATERAL (computador) e BARRAS DO CELULAR -->
+<style>
+.side{position:fixed;inset:0 auto 0 0;width:244px;border-right:1px solid var(--line);padding:8px 12px 20px;display:flex;flex-direction:column;z-index:40;background:var(--bg)}
+.wm{display:flex;align-items:center;gap:8px;height:92px;padding:24px 12px 16px}
+.wm b{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:30px;font-weight:600;white-space:nowrap}
+.wm svg{display:none}
+.side nav{display:grid;gap:2px}
+.si{display:flex;align-items:center;gap:16px;height:48px;padding:0 12px;border-radius:8px;font-size:16px;color:var(--ink);transition:background .15s}
+.si:hover{background:#1a1a1a}
+.si:hover .ico{transform:scale(1.06)}
+.si .ico{transition:transform .15s}
+.si.on{font-weight:700}
+.si img{width:26px;height:26px;border-radius:50%;object-fit:cover;border:2px solid var(--ink)}
+.side .more{margin-top:auto}
+.main{margin-left:244px;min-height:100vh}
+.mtop,.mbot{display:none}
+@media(max-width:1263px){.side{width:72px;padding:8px 12px}.si span,.wm b{display:none}.wm svg{display:block}.wm{padding:24px 0 16px;justify-content:center}.si{justify-content:center;padding:0}.main{margin-left:72px}}
+@media(max-width:767px){
+.side{display:none}.main{margin-left:0;padding-bottom:56px}
+.mtop{display:flex;position:sticky;top:0;z-index:40;height:44px;align-items:center;justify-content:space-between;padding:0 16px;background:var(--bg);border-bottom:1px solid var(--line)}
+.mtop b{font-size:16px;display:flex;align-items:center;gap:4px}
+.mtop .r{display:flex;gap:18px}
+.mbot{display:flex;position:fixed;inset:auto 0 0 0;height:50px;z-index:40;background:var(--bg);border-top:1px solid var(--line);justify-content:space-around;align-items:center;padding-bottom:env(safe-area-inset-bottom,0)}
+.mbot button{width:48px;height:48px;display:grid;place-items:center}
+.mbot img{width:26px;height:26px;border-radius:50%;border:2px solid var(--ink)}
+}
+</style>
+<aside class="side" aria-label="Menu principal">
+  <a class="wm" href="#" data-go="home" aria-label="Início"><b>Venha ver…</b><svg class="ico" viewBox="0 0 24 24" style="width:28px;height:28px"><path d="M3 17h18M6 17a6 6 0 0 1 12 0M12 7V4M5.6 9.6 3.5 7.5M18.4 9.6l2.1-2.1"/></svg></a>
+  <nav>
+    <button class="si on" data-go="home"><svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span>Página inicial</span></button>
+    <button class="si" data-go="explore"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg><span>Explorar análise</span></button>
+    <button class="si" data-go="reels"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M8.5 3l3 5.5M14 3l3 5.5M10 12v5l4.5-2.5z"/></svg><span>Reels</span></button>
+    <button class="si" data-go="quiz"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1 1-1.1 1.7v.5M12 17h.01"/></svg><span>Mistério</span></button>
+    <button class="si" data-go="stories"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="3 2.2"/><path d="M12 8v8M8 12h8"/></svg><span>Stories</span></button>
+    <button class="si" data-go="dm"><svg class="ico" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7.5 3L14 21z"/><path d="m10.5 13.5 4-4"/></svg><span>Mensagens</span></button>
+    <button class="si" data-go="about"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span>Sobre esta conta</span></button>
+    <button class="si" data-go="home"><img src="img/lygia-avatar.jpg" alt=""><span>Perfil</span></button>
+  </nav>
+  <button class="si more" data-go="about"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Fontes e créditos</span></button>
+</aside>
 
-<!-- Tela de abertura -->
-<div class="splash" id="splash" aria-hidden="true">
-  <div class="splash__logo">
-    <svg class="ico ico--xl"><use href="#i-ant"/></svg>
-    <span>Modernistas <em>no Feed</em></span>
-  </div>
-  <div class="splash__ants"><span></span><span></span><span></span><span></span><span></span></div>
-</div>
-
-<a class="skip-link" href="#app">Pular para o conteúdo</a>
-
-<!-- =========================================================
-     CABEÇALHO
-     ========================================================= -->
-<header class="topbar">
-  <a class="brand" href="#perfil" data-route="perfil" aria-label="Início: perfil">
-    <span class="brand__mark"><svg class="ico"><use href="#i-ant"/></svg></span>
-    <span class="brand__text">Modernistas <em>no Feed</em></span>
-  </a>
-  <p class="topbar__tagline">Se a literatura tivesse Instagram…</p>
-  <div class="topbar__actions">
-    <button class="icon-btn" id="presentBtn" type="button" aria-pressed="false" title="Modo apresentação (setas ← →)">
-      <svg class="ico"><use href="#i-monitor"/></svg><span class="sr-only">Modo apresentação</span>
-    </button>
-    <button class="icon-btn" id="themeBtn" type="button" aria-pressed="false" title="Alternar modo claro/escuro">
-      <svg class="ico ico--moon"><use href="#i-moon"/></svg>
-      <svg class="ico ico--sun"><use href="#i-sun"/></svg>
-      <span class="sr-only">Alternar tema</span>
-    </button>
-    <button class="icon-btn" type="button" data-action="open-dm" title="Mensagens">
-      <svg class="ico"><use href="#i-send"/></svg><span class="sr-only">Mensagens</span>
-      <span class="dot" id="dmDot"></span>
-    </button>
-  </div>
+<header class="mtop">
+  <b>lygia.fagundes.telles <svg class="vbadge" viewBox="0 0 24 24" aria-label="selo fictício"><use href="#vb"/></svg></b>
+  <div class="r"><button data-go="stories" aria-label="Stories"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="3 2.2"/><path d="M12 8v8M8 12h8"/></svg></button><button data-go="dm" aria-label="Mensagens"><svg class="ico" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7.5 3L14 21z"/><path d="m10.5 13.5 4-4"/></svg></button><button data-go="about" aria-label="Sobre esta conta"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
 </header>
 
-<!-- =========================================================
-     NAVEGAÇÃO LATERAL (desktop/tablet)
-     ========================================================= -->
-<nav class="sidenav" aria-label="Seções do site">
-  <a href="#perfil" data-route="perfil" class="nav-link"><svg class="ico"><use href="#i-home"/></svg><span>Perfil</span></a>
-  <a href="#feed" data-route="feed" class="nav-link"><svg class="ico"><use href="#i-grid"/></svg><span>Feed</span></a>
-  <a href="#carrossel" data-route="carrossel" class="nav-link"><svg class="ico"><use href="#i-layers"/></svg><span>Carrossel</span></a>
-  <a href="#reels" data-route="reels" class="nav-link"><svg class="ico"><use href="#i-reels"/></svg><span>Reels</span></a>
-  <a href="#quiz" data-route="quiz" class="nav-link"><svg class="ico"><use href="#i-quiz"/></svg><span>Quiz</span></a>
-  <a href="#experiencia" data-route="experiencia" class="nav-link"><svg class="ico"><use href="#i-cpu"/></svg><span>Experiência Digital</span></a>
-  <div class="sidenav__credit">
-    <strong>Grupo 7</strong>
-    <span>Curso de Informática</span>
-    <span>Língua Portuguesa</span>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="vb" viewBox="0 0 24 24"><path fill="#e8742a" d="M12 1.8l2.4 1.8 3-.2 1 2.8 2.6 1.6-.8 2.9 1.2 2.8-2.2 2 .1 3-2.9.8-1.6 2.5-2.8-.9-2.8 1.1-1.9-2.3-3-.3-.6-2.9-2.3-1.9 1-2.8-.7-2.9 2.4-1.8.9-2.9 3 .1z"/><path d="M8 12.3l2.6 2.6L16.2 9" stroke="#140904" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol></defs></svg>
+
+<main class="main" id="top">
+<!-- CABEÇALHO DO PERFIL -->
+<style>
+.wrap{max-width:935px;margin:0 auto;padding:30px 20px 0}
+.ph{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:0 28px;align-items:center;margin-bottom:44px}
+.av{justify-self:center;position:relative;width:168px;height:168px;border-radius:50%;padding:5px;background:conic-gradient(from 200deg,#f2b266,#e8742a,#9c3218,#4a0f17,#c2410c,#f2b266)}
+.av.seen{background:#363636}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--bg)}
+.av .new{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);background:var(--acc);color:#140904;font-size:11px;font-weight:700;padding:1px 8px;border-radius:6px;border:3px solid var(--bg);white-space:nowrap}
+.urow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 8px;margin-bottom:20px}
+.urow h1{font-size:20px;font-weight:400;margin:0 12px 0 0;display:flex;align-items:center;gap:6px}
+.icb{width:34px;height:34px;display:grid;place-items:center;border-radius:8px}
+.icb:hover{background:#1a1a1a}
+.st{display:flex;gap:40px;font-size:16px;margin-bottom:20px}
+.st b{font-weight:600}
+.st button{text-align:left}
+.bio b{font-weight:600}
+.bio .cat{color:var(--mut)}
+.bio p{margin:0;white-space:pre-line}
+.bio .q{font-style:italic}
+.bio a{font-weight:600}
+.fic{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:var(--mut);border:1px dashed #555;border-radius:999px;padding:2px 10px}
+.mstats,.mbtns{display:none}
+@media(max-width:735px){
+.wrap{padding:16px 16px 0}
+.ph{grid-template-columns:auto minmax(0,1fr);gap:0 24px;margin-bottom:16px}
+.av{width:86px;height:86px;padding:3px}.av img{border-width:3px}.av .new{font-size:10px}
+.urow,.dsk{display:none}
+.mstats{display:flex;justify-content:space-around;text-align:center;font-size:14px}
+.mstats b{display:block;font-size:16px;font-weight:600}
+.ph .bio{grid-column:1/-1;margin-top:14px}
+.mbtns{display:grid;grid-template-columns:1fr 1fr auto;gap:6px;margin:0 0 6px}
+.mbtns .btn{width:100%}
+}
+</style>
+<div class="wrap">
+  <section class="ph" aria-labelledby="uname">
+    <button class="av" id="avatar" aria-label="Ver stories de lygia.fagundes.telles"><img src="img/lygia-avatar.jpg" alt="Lygia Fagundes Telles" width="400" height="400"><span class="new">3 stories</span></button>
+    <div>
+      <div class="urow">
+        <h1 id="uname">lygia.fagundes.telles <svg class="vbadge" viewBox="0 0 24 24" style="width:18px;height:18px"><title>Selo ilustrativo de perfil fictício</title><use href="#vb"/></svg></h1>
+        <button class="btn pri follow" aria-pressed="false">Seguir</button>
+        <button class="btn" data-go="dm">Enviar mensagem</button>
+        <button class="btn icb" style="padding:0" data-go="stories" aria-label="Ver stories"><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><circle cx="12" cy="12" r="9" stroke-dasharray="3 2.2"/><path d="M12 8v8M8 12h8"/></svg></button>
+        <button class="icb" data-go="about" aria-label="Opções"><svg class="ico" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button>
+      </div>
+      <div class="st dsk"><span><b>12</b> publicações</span><button data-toast="Número fictício, criado para o trabalho."><b class="fol">103 mil</b> seguidores</button><button data-toast="Os 16 lembram a cadeira 16 que Lygia ocupou na ABL."><b>16</b> seguindo</button></div>
+      <div class="mstats"><span><b>12</b>publicações</span><button data-toast="Número fictício, criado para o trabalho."><b class="fol">103 mil</b>seguidores</button><button data-toast="Os 16 lembram a cadeira 16 que Lygia ocupou na ABL."><b>16</b>seguindo</button></div>
+      <div class="bio">
+        <p><b>Lygia Fagundes Telles</b></p>
+        <p class="cat">Escritora</p>
+        <p>Contista e romancista · São Paulo, 1918–2022 ✒️
+Cadeira 16 da ABL · Prêmio Camões 2005
+<span class="q">“a solidão, o amor e o desamor. O medo.”</span>
+🌅 Venha ver o pôr do sol, em Antes do baile verde (1970) ↓</p>
+        <p><a href="#" data-go="about">🔗 grupo7.informatica/fontes</a></p>
+        <span class="fic"><svg class="vbadge" viewBox="0 0 24 24" style="width:14px;height:14px"><use href="#vb"/></svg>Perfil fictício · trabalho escolar do Grupo 7</span>
+      </div>
+    </div>
+  </section>
+  <div class="mbtns"><button class="btn pri follow" aria-pressed="false">Seguir</button><button class="btn" data-go="dm">Mensagem</button><button class="btn" data-go="stories" aria-label="Stories" style="padding:0 10px"><svg class="ico" viewBox="0 0 24 24" style="width:18px;height:18px"><circle cx="12" cy="12" r="9" stroke-dasharray="3 2.2"/><path d="M12 8v8M8 12h8"/></svg></button></div>
+
+<!-- DESTAQUES -->
+<style>
+.hls{display:flex;gap:40px;overflow-x:auto;padding:4px 4px 40px 20px;scrollbar-width:none}
+.hls::-webkit-scrollbar{display:none}
+.hls button{flex:none;display:grid;justify-items:center;gap:12px;width:87px}
+.hls .c{width:87px;height:87px;border-radius:50%;padding:3px;border:1px solid #363636}
+.hls .c span{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 28%,#7a2a1c,#4a0f17 62%,#2a0a10)}
+.hls svg{width:36px;height:36px;stroke:var(--cream);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.hls em{font-style:normal;font-size:12px;font-weight:600}
+@media(max-width:735px){.hls{gap:16px;padding:6px 0 20px}.hls button{width:66px;gap:6px}.hls .c{width:64px;height:64px}.hls svg{width:26px;height:26px}}
+</style>
+<div class="hls" id="hls" aria-label="Destaques"></div>
+
+<!-- ABAS E GRADE -->
+<style>
+.tabs{display:flex;justify-content:center;gap:60px;border-top:1px solid var(--line)}
+.tabs button{display:flex;align-items:center;gap:6px;height:52px;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--mut);border-top:1px solid transparent;margin-top:-1px}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.tabs .ico{width:12px;height:12px;stroke-width:2.4}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.tile{position:relative;aspect-ratio:3/4;overflow:hidden;background:#1a0d0f;text-align:left}
+.tile .art,.tile .art svg,.tile>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .cap{position:absolute;inset:auto 0 0 0;padding:clamp(8px,2vw,18px);background:linear-gradient(180deg,transparent,rgba(10,4,6,.78));display:grid;gap:4px}
+.tile .cap b{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(15px,2.6vw,27px);line-height:1.04;color:var(--cream);text-wrap:balance}
+.tile .cap small{font-size:12px;color:#e6cfae}
+.tile .tag{position:absolute;top:8px;right:8px;width:20px;height:20px;fill:#fff;filter:drop-shadow(0 0 3px rgba(0,0,0,.6))}
+.tile .hov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:24px;background:rgba(0,0,0,.45);opacity:0;transition:opacity .15s;font-weight:700;font-size:16px}
+.tile .hov span{display:flex;align-items:center;gap:6px}
+.tile .hov svg{width:20px;height:20px;fill:#fff}
+.tile:hover .hov,.tile:focus-visible .hov{opacity:1}
+.tile.reel{aspect-ratio:9/16}
+.tile .views{position:absolute;left:8px;bottom:8px;display:flex;align-items:center;gap:4px;font-weight:600;font-size:13px;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.tile .views svg{width:16px;height:16px;fill:#fff}
+.panel[hidden]{display:none}
+.empty{padding:20px 0;color:var(--mut);font-size:13px}
+@media(max-width:735px){.tabs{gap:0;justify-content:space-around}.tabs button span{display:none}.tabs .ico{width:22px;height:22px;stroke-width:1.8}.tile .cap small{display:none}.wrap.grid-wrap{padding:0}.grid{gap:2px}}
+</style>
+</div>
+<div class="wrap grid-wrap" style="padding-top:0">
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" aria-controls="p-posts" id="t-posts"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg><span>Publicações</span></button>
+    <button role="tab" aria-selected="false" aria-controls="p-reels" id="t-reels"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M10 9v6l5-3z"/></svg><span>Reels</span></button>
+    <button role="tab" aria-selected="false" aria-controls="p-stories" id="t-stories"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg><span>Stories</span></button>
   </div>
-</nav>
+  <div class="panel" id="p-posts" role="tabpanel" aria-labelledby="t-posts"><div class="grid" id="grid"></div></div>
+  <div class="panel" id="p-reels" role="tabpanel" aria-labelledby="t-reels" hidden><div class="grid" id="rgrid"></div><p class="empty">Reel “Um conto, um encontro, um mistério”: seis cenas, cerca de 60 segundos. Toque em uma cena para assistir a partir dela.</p></div>
+  <div class="panel" id="p-stories" role="tabpanel" aria-labelledby="t-stories" hidden><div class="grid" id="sgrid"></div><p class="empty">Stories interativos: enquete, caixa de perguntas e quiz.</p></div>
+</div>
 
-<!-- =========================================================
-     CONTEÚDO (cada <section class="view"> é uma "página")
-     ========================================================= -->
-<main id="app" tabindex="-1">
-
-  <!-- ===================== PERFIL ===================== -->
-  <section class="view" id="perfil" data-title="Perfil" aria-labelledby="perfil-h">
-    <div class="profile">
-      <button class="avatar-ring" type="button" data-action="open-story" data-story="0" aria-label="Ver stories da autora">
-        <img src="assets/img/avatar.svg" alt="Ilustração representativa de Lygia Fagundes Telles: monograma LFT com uma formiga" width="160" height="160">
-      </button>
-
-      <div class="profile__info">
-        <div class="profile__row">
-          <h1 class="profile__handle" id="perfil-h">lygiafagundes.telles
-            <svg class="ico ico--verified" aria-label="Perfil temático"><use href="#i-verified"/></svg>
-          </h1>
-          <div class="profile__buttons">
-            <button class="btn btn--primary" id="followBtn" type="button" aria-pressed="false">
-              <svg class="ico"><use href="#i-user-plus"/></svg><span>Seguir</span>
-            </button>
-            <button class="btn" type="button" data-action="open-dm">
-              <svg class="ico"><use href="#i-message"/></svg><span>Mensagem</span>
-            </button>
-            <button class="btn btn--icon" type="button" data-action="share" data-share="perfil" title="Compartilhar perfil">
-              <svg class="ico"><use href="#i-send"/></svg><span class="sr-only">Compartilhar perfil</span>
-            </button>
-          </div>
-        </div>
-
-        <ul class="profile__stats">
-          <li><strong id="statPosts">8</strong> publicações</li>
-          <li><button type="button" class="link-btn" data-action="followers-info"><strong id="statFollowers">1.918.000</strong> seguidores</button></li>
-          <li><strong>16</strong> seguindo</li>
-        </ul>
-
-        <div class="profile__bio">
-          <p class="profile__name">Lygia Fagundes Telles</p>
-          <p class="profile__category">Escritora · Contista e romancista</p>
-          <p>📍 São Paulo, 19/04/1918 – 03/04/2022</p>
-          <p>🏛️ Academia Brasileira de Letras, cadeira 16 (eleita em 1985)</p>
-          <p>🏆 Prêmio Camões 2005 · autora de <em>As Meninas</em> e <em>Seminário dos Ratos</em></p>
-          <p class="profile__importance">Uma das vozes centrais da ficção brasileira do século XX: fez do conto um lugar de memória, medo e silêncio, onde o estranho invade o cotidiano.</p>
-          <p class="profile__note"><svg class="ico ico--xs"><use href="#i-sparkle"/></svg> Perfil fictício criado pelo Grupo 7 para fins escolares. Números de seguidores e curtidas são fictícios.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Stories -->
-    <div class="strip">
-      <h2 class="strip__title">Stories</h2>
-      <div class="strip__row" id="storiesRow"><!-- JS --></div>
-    </div>
-
-    <!-- Destaques -->
-    <div class="strip">
-      <h2 class="strip__title">Destaques</h2>
-      <div class="strip__row" id="highlightsRow"><!-- JS --></div>
-    </div>
-
-    <!-- Abas do perfil -->
-    <div class="tabs" role="tablist" aria-label="Conteúdo do perfil">
-      <button class="tab is-active" role="tab" aria-selected="true" data-tab="grid"><svg class="ico"><use href="#i-grid"/></svg> Publicações</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="reels-tab"><svg class="ico"><use href="#i-reels"/></svg> Reels</button>
-      <button class="tab" role="tab" aria-selected="false" data-tab="saved"><svg class="ico"><use href="#i-bookmark"/></svg> Salvos</button>
-    </div>
-    <div class="tab-panel is-active" data-panel="grid">
-      <div class="grid" id="profileGrid"><!-- JS --></div>
-    </div>
-    <div class="tab-panel" data-panel="reels-tab">
-      <button class="reels-teaser" type="button" data-route-go="reels">
-        <img src="assets/img/post-2.svg" alt="">
-        <span class="reels-teaser__txt"><svg class="ico"><use href="#i-play"/></svg> As Formigas: quando o mistério invade a literatura · 60 s</span>
-      </button>
-    </div>
-    <div class="tab-panel" data-panel="saved">
-      <div class="grid" id="savedGrid"></div>
-      <p class="empty" id="savedEmpty">Nada salvo ainda. Toque no <svg class="ico ico--xs"><use href="#i-bookmark"/></svg> de uma publicação para guardá-la aqui.</p>
-    </div>
-  </section>
-
-  <!-- ===================== FEED ===================== -->
-  <section class="view" id="feed" data-title="Feed" aria-labelledby="feed-h">
-    <header class="view__head">
-      <p class="eyebrow">Feed · 6 publicações</p>
-      <h2 id="feed-h">Leia rolando a tela</h2>
-      <p class="lead">Cada post combina imagem, legenda interpretativa e comentários. Marcadores indicam o que é <span class="badge badge--fato">Fato</span> (informação histórica) e o que é <span class="badge badge--leitura">Leitura</span> (interpretação do grupo). Dê dois toques na imagem para curtir.</p>
-    </header>
-    <div class="feed" id="feedList"><!-- JS --></div>
-  </section>
-
-  <!-- ===================== CARROSSEL ===================== -->
-  <section class="view" id="carrossel" data-title="Carrossel" aria-labelledby="car-h">
-    <header class="view__head">
-      <p class="eyebrow">Publicação em carrossel</p>
-      <h2 id="car-h">Análise literária de <em>As Formigas</em></h2>
-      <p class="lead">Use as setas, os pontos, o teclado (← →) ou deslize com o dedo.</p>
-    </header>
-
-    <article class="post post--carousel">
-      <header class="post__head">
-        <img class="post__avatar" src="assets/img/avatar.svg" alt="">
-        <div><strong>lygiafagundes.telles</strong><span>Análise · 12 slides</span></div>
-        <span class="counter" id="carCounter" aria-live="polite">1/12</span>
-      </header>
-
-      <div class="carousel" id="carousel" tabindex="0" aria-roledescription="carrossel" aria-label="Análise literária de As Formigas">
-        <div class="carousel__track" id="carTrack"><!-- JS --></div>
-        <button class="carousel__nav carousel__nav--prev" id="carPrev" type="button" aria-label="Slide anterior"><svg class="ico"><use href="#i-left"/></svg></button>
-        <button class="carousel__nav carousel__nav--next" id="carNext" type="button" aria-label="Próximo slide"><svg class="ico"><use href="#i-right"/></svg></button>
-      </div>
-      <div class="carousel__dots" id="carDots" role="tablist" aria-label="Escolher slide"></div>
-
-      <div class="post__actions" data-post-actions="carrossel"><!-- JS --></div>
-      <div class="post__body" id="carCaption"><!-- JS --></div>
-    </article>
-  </section>
-
-  <!-- ===================== REELS ===================== -->
-  <section class="view" id="reels" data-title="Reels" aria-labelledby="reels-h">
-    <header class="view__head">
-      <p class="eyebrow">Reels · 60 segundos</p>
-      <h2 id="reels-h"><em>As Formigas</em>: quando o mistério invade a literatura</h2>
-      <p class="lead">Simulação do vídeo com cenas, legendas sincronizadas e transições. Ative a trilha (gerada no próprio navegador, sem direitos autorais) e a narração por voz sintetizada.</p>
-    </header>
-
-    <div class="reels">
-      <div class="phone">
-        <div class="reel" id="reel">
-          <div class="reel__stage" id="reelStage"><!-- JS: cenas --></div>
-          <div class="reel__progress"><span id="reelBar"></span></div>
-          <div class="reel__caption" id="reelCaption" aria-live="polite"></div>
-          <button class="reel__big-play" id="reelBigPlay" type="button" aria-label="Reproduzir Reels"><svg class="ico"><use href="#i-play"/></svg></button>
-          <div class="reel__side">
-            <button type="button" class="reel__act" data-action="like-reel" aria-label="Curtir Reels"><svg class="ico"><use href="#i-heart"/></svg><span id="reelLikes">8.432</span></button>
-            <button type="button" class="reel__act" data-route-go="carrossel" aria-label="Ir para a análise"><svg class="ico"><use href="#i-comment"/></svg><span>Análise</span></button>
-            <button type="button" class="reel__act" data-action="share" data-share="reels" aria-label="Compartilhar Reels"><svg class="ico"><use href="#i-send"/></svg><span>Enviar</span></button>
-          </div>
-          <div class="reel__meta">
-            <strong>@lygiafagundes.telles</strong>
-            <span>♪ Trilha original gerada no navegador · Grupo 7</span>
-          </div>
-        </div>
-        <div class="reel__controls">
-          <button class="ctrl" id="reelPlay" type="button" aria-label="Reproduzir"><svg class="ico"><use href="#i-play"/></svg></button>
-          <span class="ctrl__time" id="reelTime">0:00 / 1:00</span>
-          <button class="ctrl" id="reelSound" type="button" aria-pressed="false" title="Trilha ambiente"><svg class="ico"><use href="#i-mute"/></svg><span class="ctrl__lbl">Trilha</span></button>
-          <button class="ctrl" id="reelVoice" type="button" aria-pressed="false" title="Narração por voz sintetizada"><svg class="ico"><use href="#i-mic"/></svg><span class="ctrl__lbl">Voz</span></button>
-          <button class="ctrl" id="reelRestart" type="button" aria-label="Recomeçar"><svg class="ico"><use href="#i-refresh"/></svg></button>
-        </div>
-      </div>
-
-      <div class="panel">
-        <div class="seg" role="tablist" aria-label="Ficha do Reels">
-          <button class="seg__btn is-active" data-reel-tab="roteiro" type="button">Roteiro</button>
-          <button class="seg__btn" data-reel-tab="cenas" type="button">Cenas e transições</button>
-          <button class="seg__btn" data-reel-tab="trilha" type="button">Trilha</button>
-        </div>
-        <div class="seg__panel is-active" data-reel-panel="roteiro"><ol class="script" id="reelScript"><!-- JS --></ol></div>
-        <div class="seg__panel" data-reel-panel="cenas"><ol class="script script--scenes" id="reelScenes"><!-- JS --></ol></div>
-        <div class="seg__panel" data-reel-panel="trilha">
-          <h3>Música de fundo</h3>
-          <p><strong>No site:</strong> a trilha é <em>gerada ao vivo</em> pela Web Audio API (um acorde grave e lento com pequenos "passos" que lembram formigas). Por ser criada pelo próprio código, não usa nenhuma obra protegida.</p>
-          <p><strong>Para gravar o vídeo de verdade:</strong> escolher uma faixa de uso livre, com licença que permita reutilização, em bibliotecas como a <em>Biblioteca de Áudio do YouTube</em> ou o <em>Free Music Archive</em> (verificar a licença de cada faixa e dar o crédito pedido). Buscar por: <em>dark ambient</em>, <em>piano suspense</em>, <em>minimal tension</em>.</p>
-          <p><strong>Andamento:</strong> lento (60–70 bpm), volume baixo sob a narração, silêncio de 1 s antes da pergunta final.</p>
-          <h3>Ficha técnica</h3>
-          <ul class="clean">
-            <li>Duração: 60 s (8 blocos de 7–8 s)</li>
-            <li>Formato: vertical 9:16 (1080 × 1920)</li>
-            <li>Narração: 1 integrante do grupo, ritmo calmo</li>
-            <li>Legendas: sempre na tela, em blocos curtos</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== QUIZ ===================== -->
-  <section class="view" id="quiz" data-title="Quiz" aria-labelledby="quiz-h">
-    <header class="view__head">
-      <p class="eyebrow">Quiz · 10 perguntas</p>
-      <h2 id="quiz-h">Você leu mesmo <em>As Formigas</em>?</h2>
-      <p class="lead">Pontuação automática e explicação após cada resposta. Ótimo para fazer com a turma no final da apresentação.</p>
-    </header>
-    <div class="quiz card" id="quizBox"><!-- JS --></div>
-  </section>
-
-  <!-- ===================== EXPERIÊNCIA LITERÁRIA DIGITAL ===================== -->
-  <section class="view" id="experiencia" data-title="Experiência Digital" aria-labelledby="exp-h">
-    <header class="view__head">
-      <p class="eyebrow">Curso de Informática · Grupo 7</p>
-      <h2 id="exp-h">Experiência Literária Digital</h2>
-      <p class="lead">Como a tecnologia transformou a leitura de um conto em uma experiência interativa.</p>
-    </header>
-
-    <div class="exp-intro card">
-      <p>Lemos <em>As Formigas</em> e percebemos que o conto funciona como uma série de <strong>revelações aos poucos</strong>: a cada noite, um detalhe novo. Uma rede social funciona do mesmo jeito: stories que passam, posts que revelam partes, um carrossel que só mostra o próximo slide quando você desliza. Por isso escolhemos o formato do Instagram: a <strong>estrutura da interface repete a estrutura do suspense</strong>.</p>
-      <p>Tudo foi feito com <strong>HTML5, CSS3 e JavaScript puro</strong>, sem frameworks. O conteúdo (posts, stories, quiz, roteiro) fica em objetos de dados no início do <code>script.js</code>, e o código monta as telas a partir deles. Assim, para corrigir um texto, basta editar o dado, não o HTML.</p>
-    </div>
-
-    <h3 class="section-sub">Funcionalidades: clique para testar ao vivo</h3>
-    <div class="features" id="featureList"><!-- JS --></div>
-
-    <h3 class="section-sub">Da literatura para o código</h3>
-    <div class="map card">
-      <table>
-        <thead><tr><th>No conto</th><th>No site</th><th>Por quê</th></tr></thead>
-        <tbody>
-          <tr><td>Revelação gradual, noite após noite</td><td>Stories com barra de progresso</td><td>O tempo controla o que o leitor vê, como na narrativa.</td></tr>
-          <tr><td>A dúvida entre real e sobrenatural</td><td>Quiz e enquete nos Stories</td><td>O leitor precisa decidir, assim como as personagens.</td></tr>
-          <tr><td>Ossos que mudam de lugar</td><td>Carrossel que se "monta" slide a slide</td><td>A análise é reconstruída em partes, como o esqueleto.</td></tr>
-          <tr><td>Luz fraca, noite, sótão</td><td>Modo escuro</td><td>Ler o conto "no escuro" muda a atmosfera da leitura.</td></tr>
-          <tr><td>A fila das formigas</td><td>Animações CSS e tela de abertura</td><td>As formigas atravessam a interface como invadem o quarto.</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <h3 class="section-sub">Roteiro de apresentação (≈ 15 min)</h3>
-    <ol class="timeline-steps" id="presentPlan"><!-- JS --></ol>
-    <p class="hint"><svg class="ico ico--xs"><use href="#i-monitor"/></svg> Dica: ative o <strong>Modo apresentação</strong> (ícone de monitor no topo). Ele mostra um cronômetro e permite passar as seções com as setas do teclado.</p>
-
-    <h3 class="section-sub">Confiabilidade e fontes</h3>
-    <div class="card sources">
-      <ul class="clean">
-        <li><span class="badge badge--fato">Fato</span> Datas, obras e prêmios foram conferidos em fontes públicas (lista abaixo). O ano de nascimento correto é <strong>1918</strong>; por muito tempo, circulou 1923.</li>
-        <li><span class="badge badge--leitura">Leitura</span> Interpretações são do grupo, apoiadas em estudos acadêmicos sobre o conto. Não são frases da autora.</li>
-        <li><span class="badge badge--ficcao">Fictício</span> Seguidores, curtidas, comentários e mensagens automáticas são inventados para simular a rede social.</li>
-        <li>Nenhuma frase foi atribuída a Lygia Fagundes Telles. O único trecho do conto citado foi conferido no material da editora (veja o último slide do carrossel).</li>
-      </ul>
-      <h4>Referências consultadas</h4>
-      <ol class="refs">
-        <li>TELLES, Lygia Fagundes. <em>Seminário dos Ratos</em>: contos. Posfácio de José Castello. Nova edição revista pela autora. São Paulo: Companhia das Letras, 2009. Trecho disponível em: companhiadasletras.com.br/trechos/12792.pdf</li>
-        <li>"Transitando nos limites: uma leitura de <em>As Formigas</em>". <em>Organon</em> (UFRGS). Disponível em: seer.ufrgs.br/organon</li>
-        <li>Artigo sobre o fantástico e a insuficiência da visão científica em <em>As Formigas</em>. Revista <em>Abusões</em> (UERJ).</li>
-        <li>SANTOS, Jeane de Cassia Nascimento. "O mistério e fantástico em <em>As Formigas</em>". <em>Interdisciplinar</em> (UFS), v. 18, 2013.</li>
-        <li>Academia Brasileira de Letras: página da acadêmica (cadeira 16).</li>
-        <li>Forbes Brasil (abr. 2022): reportagem sobre a confirmação do nascimento em 1918.</li>
-      </ol>
-      <p class="hint">Antes de apresentar, confiram a página da citação no exemplar que o grupo usou e preencham o campo indicado no carrossel.</p>
-    </div>
-
-    <footer class="credits">
-      <p><strong>Modernistas no Feed</strong> · Grupo 7 · Curso de Informática · Língua Portuguesa</p>
-      <p>Integrantes: <span class="fill-me">[Nome 1]</span>, <span class="fill-me">[Nome 2]</span>, <span class="fill-me">[Nome 3]</span>, <span class="fill-me">[Nome 4]</span> · Professora: <span class="fill-me">[Nome da professora]</span></p>
-    </footer>
-  </section>
+<!-- RODAPÉ E FONTES -->
+<style>
+.foot{max-width:935px;margin:0 auto;padding:48px 20px 40px;color:var(--mut);font-size:12px;text-align:center}
+.foot .links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-bottom:14px}
+.foot .links button,.foot .links a{color:var(--mut);font-size:12px}
+.foot details{text-align:left;max-width:720px;margin:18px auto 0;border-top:1px solid var(--line);padding-top:14px}
+.foot summary{cursor:pointer;text-align:center;color:var(--ink);font-weight:600;font-size:13px;padding:8px}
+.foot ol{padding-left:1.2em;display:grid;gap:8px;line-height:1.5;margin:12px 0 0}
+.foot ol a{overflow-wrap:anywhere}
+</style>
+<footer class="foot">
+  <div class="links"><button data-go="about">Sobre esta conta</button><button data-go="quiz">Mistério</button><button data-go="explore">Análise</button><button data-go="reels">Reels</button><a href="#fontes" onclick="document.getElementById('fontes').open=true">Fontes</a></div>
+  <p><b style="color:var(--ink)">Grupo 7 · Informática</b> · Obra: “Venha ver o pôr do sol” · Autora: Lygia Fagundes Telles</p>
+  <p>Representação artística e fictícia, criada para um trabalho escolar de Literatura e Informática. Lygia não mantinha este perfil; selo, números, curtidas e comentários são simulados. A interface imita a de uma rede social apenas como formato do trabalho.</p>
+  <details id="fontes"><summary>Fontes consultadas</summary><ol id="refs"></ol></details>
+</footer>
 </main>
 
-<!-- Navegação inferior (celular) -->
-<nav class="bottomnav" aria-label="Seções do site (celular)">
-  <a href="#perfil" data-route="perfil" class="nav-link"><svg class="ico"><use href="#i-home"/></svg><span>Perfil</span></a>
-  <a href="#feed" data-route="feed" class="nav-link"><svg class="ico"><use href="#i-grid"/></svg><span>Feed</span></a>
-  <a href="#carrossel" data-route="carrossel" class="nav-link"><svg class="ico"><use href="#i-layers"/></svg><span>Análise</span></a>
-  <a href="#reels" data-route="reels" class="nav-link"><svg class="ico"><use href="#i-reels"/></svg><span>Reels</span></a>
-  <a href="#quiz" data-route="quiz" class="nav-link"><svg class="ico"><use href="#i-quiz"/></svg><span>Quiz</span></a>
-  <a href="#experiencia" data-route="experiencia" class="nav-link"><svg class="ico"><use href="#i-cpu"/></svg><span>Digital</span></a>
+<nav class="mbot" aria-label="Menu">
+  <button data-go="home" aria-label="Início"><svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg></button>
+  <button data-go="explore" aria-label="Explorar análise"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></button>
+  <button data-go="quiz" aria-label="Mistério"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1 1-1.1 1.7v.5M12 17h.01"/></svg></button>
+  <button data-go="reels" aria-label="Reels"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M8.5 3l3 5.5M14 3l3 5.5M10 12v5l4.5-2.5z"/></svg></button>
+  <button data-go="home" aria-label="Perfil"><img src="img/lygia-avatar.jpg" alt=""></button>
 </nav>
 
-<!-- =========================================================
-     MODAIS
-     ========================================================= -->
+<!-- POST ABERTO -->
+<style>
+.ov{position:fixed;inset:0;z-index:100;display:none;background:rgba(0,0,0,.72)}
+.ov.open{display:flex;align-items:center;justify-content:center;animation:fi .18s ease}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.x{position:fixed;top:10px;right:14px;width:44px;height:44px;display:grid;place-items:center;z-index:5;color:#fff}
+.x .ico{width:28px;height:28px}
+.pm{display:flex;max-width:calc(100vw - 128px);height:min(92vh,880px);background:var(--bg);border-radius:4px;overflow:hidden}
+.pm .media{position:relative;height:100%;aspect-ratio:4/5;background:#0b0506;flex:none;max-width:calc(100vw - 128px - 405px)}
+.pm .media>.art,.pm .media>.art svg,.pm .media>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pm .media .ttl{position:absolute;left:28px;right:28px;bottom:28px;font-size:clamp(30px,3.6vw,48px);color:var(--cream);text-shadow:0 2px 20px rgba(0,0,0,.7)}
+.pm .media .grad{position:absolute;inset:40% 0 0 0;background:linear-gradient(180deg,transparent,rgba(8,3,5,.8))}
+.pr{width:405px;display:flex;flex-direction:column;border-left:1px solid var(--line);flex:none;background:var(--bg)}
+.phd{display:flex;align-items:center;gap:12px;height:60px;padding:0 6px 0 16px;border-bottom:1px solid var(--line);flex:none}
+.phd img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.phd .u{font-weight:600;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.phd .u small{font-weight:400;color:var(--mut);display:block;width:100%;font-size:12px}
+.phd .fbtn{color:var(--acc2);font-weight:600}
+.phd .sp{margin-left:auto}
+.pscroll{flex:1;overflow-y:auto;padding:14px 16px}
+.crow{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:14px;margin-bottom:18px}
+.crow .a{width:32px;height:32px;border-radius:50%;object-fit:cover;display:grid;place-items:center;font-weight:700;color:#140904;font-size:13px}
+.crow .t b{font-weight:600;margin-right:6px}
+.crow .t p{margin:0 0 6px}
+.crow .t .meta{font-size:12px;color:var(--mut);display:flex;gap:12px;font-weight:600}
+.crow .t .meta span:first-child{font-weight:400}
+.cap-body p{display:block}
+.cap-body .tags{color:var(--link)}
+.etab{width:100%;border-collapse:collapse;font-size:13px;margin:4px 0 10px}
+.etab td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.etab td:first-child{color:var(--acc2);font-weight:600;padding-right:10px;white-space:nowrap}
+.lk{width:32px;height:32px;display:grid;place-items:center}
+.lk .ico{width:13px;height:13px}
+.lk.on .ico{fill:#ff3040;stroke:#ff3040}
+.pft{border-top:1px solid var(--line);padding:6px 12px 0;flex:none}
+.acts{display:flex;align-items:center;gap:2px}
+.acts button{width:40px;height:40px;display:grid;place-items:center}
+.acts button:hover{opacity:.7}
+.acts .on .ico{fill:#ff3040;stroke:#ff3040}
+.acts .sv.on .ico{fill:#fff;stroke:#fff}
+.acts .sp{margin-left:auto}
+.likes{font-weight:600;padding:0 4px}
+.when{font-size:12px;color:var(--mut);padding:2px 4px 12px}
+.addc{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);margin:0 -12px;padding:6px 16px}
+.addc input{flex:1;background:none;border:0;color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:44px;outline:none}
+.addc button{color:var(--acc2);font-weight:600}
+.addc button:disabled{opacity:.4}
+.nav-arrow{position:fixed;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;z-index:5}
+.nav-arrow .ico{width:18px;height:18px;stroke-width:2.6}
+.nav-arrow.l{left:20px}.nav-arrow.r{right:20px}
+.mbar{display:none}
+@media(max-width:1000px){.pm{max-width:calc(100vw - 32px)}.pm .media{max-width:calc(100vw - 32px - 340px)}.pr{width:340px}.nav-arrow{display:none}}
+@media(max-width:735px){
+.ov.post.open{display:block;background:var(--bg);overflow-y:auto}
+.ov.post .x{display:none}
+.pm{display:block;max-width:none;height:auto;border-radius:0}
+.pm .media{width:100%;height:auto;max-width:none}
+.pr{width:100%;border:0;display:contents}
+.mbar{display:flex;position:sticky;top:0;z-index:3;height:44px;align-items:center;gap:8px;padding:0 8px;background:var(--bg);border-bottom:1px solid var(--line);font-weight:600;font-size:16px}
+.mbar button{width:44px;height:44px;display:grid;place-items:center}
+.phd{border:0}
+.pft{border:0;order:-1}
+.pscroll{overflow:visible}
+.addc{position:sticky;bottom:0;background:var(--bg);margin:0}
+}
+</style>
+<div class="ov post" id="postOv" role="dialog" aria-modal="true" aria-label="Publicação">
+  <button class="x" data-close aria-label="Fechar"><svg class="ico" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <button class="nav-arrow l" id="pPrev" aria-label="Publicação anterior"><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="nav-arrow r" id="pNext" aria-label="Próxima publicação"><svg class="ico" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="pm" id="pm"></div>
+</div>
 
-<!-- Modal de publicação -->
-<div class="modal" id="postModal" role="dialog" aria-modal="true" aria-label="Publicação" hidden>
-  <div class="modal__backdrop" data-close></div>
-  <div class="modal__box modal__box--post">
-    <button class="modal__close" type="button" data-close aria-label="Fechar"><svg class="ico"><use href="#i-close"/></svg></button>
-    <div class="modal__media" id="postModalMedia"></div>
-    <div class="modal__side" id="postModalSide"></div>
-    <button class="modal__step modal__step--prev" type="button" id="postPrev" aria-label="Publicação anterior"><svg class="ico"><use href="#i-left"/></svg></button>
-    <button class="modal__step modal__step--next" type="button" id="postNext" aria-label="Próxima publicação"><svg class="ico"><use href="#i-right"/></svg></button>
+<!-- CARROSSEL DENTRO DO POST -->
+<style>
+.track{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;overflow:hidden auto;container-type:inline-size;padding:7cqi 7cqi 40%;background:linear-gradient(170deg,#2b1216,#4a0f17 55%,#6a2414)}
+.slide.paper{background:linear-gradient(170deg,#3b2418,#4a1a16)}
+.slide .art{position:absolute;inset:auto 0 0 0;height:34%;pointer-events:none}
+.slide .art svg{width:100%;height:100%;display:block}
+.slide .n{font-family:"Cormorant Garamond",serif;color:var(--acc2);font-size:max(14px,3.2cqi)}
+.slide h3{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:max(24px,6.6cqi);line-height:1.05;margin:.2em 0 .5em;color:var(--cream)}
+.slide p{font-size:max(13px,2.9cqi);line-height:1.5;color:#f1e4d0;position:relative}
+.slide .ex{background:#f3e7d3;color:#2a1412;padding:3.2cqi 3.6cqi;border-radius:3px;transform:rotate(-1deg);margin:0 0 4cqi;box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
+.slide .ex q{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:max(18px,4.6cqi);font-weight:600}
+.slide .ex small{display:block;font-size:max(12px,2.4cqi);margin-top:6px;color:#5a3a30}
+.cdots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:4px;z-index:2;pointer-events:none}
+.cdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4)}
+.cdots i.on{background:#fff}
+.carr{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.85);color:#000;display:grid;place-items:center;z-index:2}
+.carr .ico{width:16px;height:16px;stroke-width:2.6}
+.carr.l{left:10px}.carr.r{right:10px}
+.carr[hidden]{display:none}
+.ccount{position:absolute;top:12px;right:12px;z-index:2;background:rgba(0,0,0,.6);border-radius:12px;padding:2px 9px;font-size:12px;font-weight:600}
+</style>
+
+<!-- MISTÉRIO (post interativo) -->
+<style>
+.sky{position:absolute;inset:0}
+.sky>div,.sky svg{position:absolute;inset:0;width:100%;height:100%}
+.clock{position:absolute;top:14px;left:16px;right:16px;display:flex;justify-content:space-between;align-items:center;font-weight:600;text-shadow:0 1px 8px rgba(0,0,0,.6);z-index:2}
+.clock b{font-family:"Cormorant Garamond",serif;font-size:36px;font-variant-numeric:tabular-nums}
+.slider{position:absolute;left:14px;right:14px;bottom:14px;display:grid;gap:4px;background:rgba(8,4,6,.62);padding:10px 14px;border-radius:12px;z-index:2;backdrop-filter:blur(6px)}
+.slider label{font-size:12px;color:#e6cfae}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.steps{display:flex;gap:4px;margin-bottom:12px}
+.steps i{flex:1;height:3px;border-radius:2px;background:#363636}
+.steps i.on{background:var(--acc)}
+.qh{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:28px;line-height:1.08;margin:4px 0 12px}
+.clues{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.clue{min-height:104px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(160deg,#2a1416,#1a0d0f);padding:12px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.clue b{font-family:"Cormorant Garamond",serif;font-size:19px}
+.clue span{font-size:13px;color:var(--mut)}
+.clue.open{background:linear-gradient(160deg,#f3e7d3,#d9c3a0);color:#2a1412;border-color:transparent}
+.clue.open span{color:#4a2a22}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;min-height:48px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:#121212;font-size:14px}
+.opt:hover:not(:disabled){background:#1e1e1e}
+.opt.ok{background:rgba(120,170,90,.2);border-color:#8fbf6a}
+.opt.bad{background:rgba(200,70,40,.2);border-color:#e0704a}
+.opt:disabled{cursor:default}
+.fb{border-radius:10px;padding:12px 14px;background:#1a1a1a;margin-top:10px}
+.fb b{display:block;margin-bottom:4px}
+.score{font-family:"Cormorant Garamond",serif;font-size:84px;line-height:1;color:var(--acc2)}
+.qnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+@media(max-width:735px){.pm.quiz .media{aspect-ratio:auto;height:46vh}}
+</style>
+
+<!-- STORIES -->
+<style>
+.ov.story{background:#1a1a1a}
+.sframe{position:relative;height:min(94vh,860px);aspect-ratio:9/16;max-width:100vw;border-radius:10px;overflow:hidden;background:linear-gradient(170deg,#2b1216,#4a0f17 50%,#7a2c14)}
+.sframe .art,.sframe .art svg{position:absolute;inset:0;width:100%;height:100%}
+.sframe .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),transparent 18%,transparent 70%,rgba(0,0,0,.55))}
+.segs{position:absolute;top:8px;left:8px;right:8px;display:flex;gap:3px;z-index:4}
+.segs i{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.35);overflow:hidden}
+.segs i b{display:block;height:100%;width:0;background:#fff}
+.shd{position:absolute;top:18px;left:12px;right:6px;display:flex;align-items:center;gap:8px;z-index:4;font-weight:600;font-size:14px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.shd img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.shd small{font-weight:400;opacity:.75}
+.shd .sp{margin-left:auto}
+.shd button{width:40px;height:40px;display:grid;place-items:center;color:#fff}
+.shd .ico{width:22px;height:22px}
+.tapl,.tapr{position:absolute;top:70px;bottom:70px;width:30%;z-index:2}
+.tapl{left:0}.tapr{right:0}
+.sbody{position:absolute;inset:72px 16px 72px;z-index:3;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;scrollbar-width:none;pointer-events:none}
+.sbody>*{pointer-events:auto}
+.sbody h3{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:30px;line-height:1.08;text-align:center;text-shadow:0 2px 14px rgba(0,0,0,.6);margin:0 0 14px;color:#fff}
+.sbody .txt{background:rgba(10,4,6,.62);border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.5;backdrop-filter:blur(4px)}
+.sbody .txt img{border-radius:8px;margin:8px 0}
+.sbody .txt ul{padding-left:1.1em;margin:0}
+.sbody .txt a{font-weight:600}
+.stk{background:rgba(243,231,211,.96);color:#2a1412;border-radius:16px;padding:12px;display:grid;gap:8px;box-shadow:0 12px 30px -12px rgba(0,0,0,.7)}
+.stk .tag{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:19px;text-align:center;font-weight:600}
+.sopt{position:relative;min-height:44px;border-radius:10px;border:1px solid rgba(42,20,18,.2);background:#fff;color:#2a1412;font-weight:600;font-size:14px;text-align:left;padding:10px 12px;overflow:hidden}
+.sopt .fill{position:absolute;inset:0 auto 0 0;width:0;background:rgba(232,116,42,.35);transition:width .8s ease}
+.sopt span{position:relative;display:flex;justify-content:space-between;gap:8px}
+.sopt.ok{background:#dff0cf;border-color:#6f9a4a}.sopt.bad{background:#f6d6c8;border-color:#c0583a}
+.stk input{min-height:44px;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;border-radius:10px;border:1px solid rgba(42,20,18,.25);padding:8px 12px;width:100%;background:#fff;color:#2a1412}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:36px;border-radius:999px;border:1px solid rgba(42,20,18,.25);background:#fff;color:#2a1412;font-size:13px;padding:4px 10px}
+.smsg{font-size:13px;line-height:1.45;color:#3a221c;margin:0}
+.sfoot{position:absolute;left:12px;right:12px;bottom:12px;display:flex;align-items:center;gap:10px;z-index:4}
+.sfoot form{flex:1;display:flex}
+.sfoot input{flex:1;height:44px;border-radius:22px;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;padding:0 16px;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.sfoot input::placeholder{color:rgba(255,255,255,.85)}
+.sfoot button{width:40px;height:40px;display:grid;place-items:center;color:#fff}
+.sfoot .on .ico{fill:#ff3040;stroke:#ff3040}
+.snav{position:fixed;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.85);color:#000;display:grid;place-items:center;z-index:5}
+.snav .ico{width:16px;height:16px;stroke-width:2.8}
+.etab.light td{border-color:rgba(255,255,255,.15)}
+@media(max-width:735px){.sframe{height:100%;max-height:100svh;width:100%;border-radius:0;aspect-ratio:auto}.ov.story .x{display:none}.snav{display:none}}
+</style>
+<div class="ov story" id="storyOv" role="dialog" aria-modal="true" aria-label="Stories">
+  <button class="x" data-close aria-label="Fechar"><svg class="ico" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <button class="snav" id="sPrev" aria-label="Story anterior"><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="sframe" id="sframe"></div>
+  <button class="snav" id="sNext" aria-label="Próximo story"><svg class="ico" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<!-- REELS -->
+<style>
+.ov.reel{background:rgba(0,0,0,.94);gap:16px}
+.rbox{display:flex;align-items:flex-end;gap:14px;height:min(94vh,880px)}
+.player{position:relative;height:100%;aspect-ratio:9/16;border-radius:8px;overflow:hidden;background:#000}
+.player .art,.player .art svg{position:absolute;inset:0;width:100%;height:100%}
+.player .shade{position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.7))}
+.rcap{position:absolute;left:16px;right:16px;top:12%;text-align:center;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(28px,3.6vh,38px);line-height:1.08;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.75);transition:opacity .45s}
+.rinfo{position:absolute;left:14px;right:14px;bottom:22px;display:grid;gap:8px;z-index:2}
+.rinfo .u{display:flex;align-items:center;gap:8px;font-weight:600}
+.rinfo .u img{width:32px;height:32px;border-radius:50%}
+.rinfo .u button{border:1px solid rgba(255,255,255,.6);border-radius:8px;padding:3px 10px;font-size:13px}
+.rinfo .nar{font-size:14px;line-height:1.4}
+.rinfo .aud{font-size:12px;display:flex;gap:6px;align-items:center;opacity:.9}
+.rprog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.25);z-index:3}
+.rprog b{display:block;height:100%;width:0;background:#fff}
+.rplay{position:absolute;inset:0;display:grid;place-items:center;z-index:1}
+.rplay span{width:72px;height:72px;border-radius:50%;background:rgba(0,0,0,.45);display:grid;place-items:center;transition:opacity .2s}
+.rplay svg{width:30px;height:30px;fill:#fff;margin-left:4px}
+.rplay.hide span{opacity:0}
+.racts{display:grid;gap:18px;justify-items:center;padding-bottom:12px;font-size:12px;font-weight:600}
+.racts button{display:grid;justify-items:center;gap:4px}
+.racts .ico{width:26px;height:26px}
+.racts .on .ico{fill:#ff3040;stroke:#ff3040}
+.script{width:360px;height:100%;background:var(--el);border-radius:8px;display:flex;flex-direction:column;overflow:hidden}
+.script[hidden]{display:none}
+.script h2{font-size:16px;margin:0;padding:16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.script .list{overflow-y:auto;padding:8px}
+.scn{display:grid;gap:3px;text-align:left;padding:12px;border-radius:10px;width:100%}
+.scn:hover{background:#1e1e1e}
+.scn.on{background:#2a1a14;box-shadow:inset 3px 0 0 var(--acc)}
+.scn .tm{font-size:12px;color:var(--acc2);font-weight:700}
+.scn b{font-size:15px}
+.scn span{font-size:13px;color:#d6d6d6}
+.scn span i{font-style:normal;color:var(--mut)}
+@media(max-width:1100px){.script{position:fixed;inset:auto 0 0 0;width:auto;height:62vh;border-radius:14px 14px 0 0;z-index:6;box-shadow:0 -20px 40px rgba(0,0,0,.6)}}
+@media(max-width:735px){.ov.reel .x{top:6px;right:6px}.rbox{height:100%;width:100%;position:relative;display:block}.player{width:100%;height:100%;border-radius:0;aspect-ratio:auto}.racts{position:absolute;right:8px;bottom:90px;z-index:3}.rinfo{right:70px}}
+</style>
+<div class="ov reel" id="reelOv" role="dialog" aria-modal="true" aria-label="Reel">
+  <button class="x" data-close aria-label="Fechar"><svg class="ico" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  <div class="rbox">
+    <div class="player" id="player">
+      <div class="art" id="rArt" aria-hidden="true"></div><div class="shade"></div>
+      <div class="rcap" id="rCap">Um conto, um encontro, um mistério</div>
+      <button class="rplay" id="rPlay" aria-label="Reproduzir"><span><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span></button>
+      <div class="rinfo"><div class="u"><img src="img/lygia-avatar.jpg" alt="">lygia.fagundes.telles <button class="follow-s">Seguir</button></div><div class="nar" id="rNar">Um conto, um encontro, um mistério. Toque para assistir.</div><div class="aud"><svg class="ico" viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>Áudio original · narração do Grupo 7</div></div>
+      <div class="rprog"><b id="rBar"></b></div>
+    </div>
+    <div class="racts">
+      <button class="rl" aria-label="Curtir"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z"/></svg><span id="rLikes">8.412</span></button>
+      <button id="rScriptBtn" aria-label="Ver roteiro"><svg class="ico" viewBox="0 0 24 24"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.2A8.5 8.5 0 1 1 20.5 11.5z"/></svg><span>Roteiro</span></button>
+      <button data-toast="Link copiado (simulação)." aria-label="Compartilhar"><svg class="ico" viewBox="0 0 24 24"><path d="M21 3 3 10.5l7.5 3L14 21z"/><path d="m10.5 13.5 4-4"/></svg><span>412</span></button>
+      <button class="rs" aria-label="Salvar"><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button>
+    </div>
+    <div class="script" id="script"><h2>Roteiro · 6 cenas, cerca de 60 s <button id="rScriptX" aria-label="Fechar roteiro"><svg class="ico" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M5 5l14 14M19 5 5 19"/></svg></button></h2><div class="list" id="scenes"></div></div>
   </div>
 </div>
 
-<!-- Modal de destaque -->
-<div class="modal" id="hlModal" role="dialog" aria-modal="true" aria-labelledby="hlTitle" hidden>
-  <div class="modal__backdrop" data-close></div>
-  <div class="modal__box modal__box--doc">
-    <button class="modal__close" type="button" data-close aria-label="Fechar"><svg class="ico"><use href="#i-close"/></svg></button>
-    <header class="doc__head">
-      <span class="doc__ring" id="hlIcon"></span>
-      <div><p class="eyebrow">Destaque</p><h2 id="hlTitle"></h2></div>
-    </header>
-    <nav class="doc__tabs" id="hlTabs"></nav>
-    <div class="doc__body" id="hlBody"></div>
-  </div>
-</div>
-
-<!-- Visualizador de Stories -->
-<div class="story" id="storyViewer" role="dialog" aria-modal="true" aria-label="Stories" hidden>
-  <div class="story__frame" id="storyFrame">
-    <div class="story__bars" id="storyBars"></div>
-    <header class="story__head">
-      <img src="assets/img/avatar.svg" alt="">
-      <strong>lygiafagundes.telles</strong>
-      <span id="storyLabel"></span>
-      <button class="story__btn" id="storyPause" type="button" aria-label="Pausar"><svg class="ico"><use href="#i-pause"/></svg></button>
-      <button class="story__btn" type="button" data-close-story aria-label="Fechar"><svg class="ico"><use href="#i-close"/></svg></button>
-    </header>
-    <div class="story__content" id="storyContent"></div>
-    <button class="story__tap story__tap--prev" type="button" id="storyPrevTap" aria-label="Anterior"></button>
-    <button class="story__tap story__tap--next" type="button" id="storyNextTap" aria-label="Próximo"></button>
-  </div>
-  <button class="story__out" type="button" data-close-story aria-label="Fechar stories"></button>
-</div>
-
-<!-- Mensagens (DM) -->
-<div class="modal" id="dmModal" role="dialog" aria-modal="true" aria-labelledby="dmTitle" hidden>
-  <div class="modal__backdrop" data-close></div>
-  <div class="modal__box modal__box--dm">
-    <header class="dm__head">
-      <img src="assets/img/avatar.svg" alt="">
-      <div><strong id="dmTitle">lygiafagundes.telles</strong><span>Respostas automáticas do Grupo 7 (não são falas da autora)</span></div>
-      <button class="modal__close modal__close--inline" type="button" data-close aria-label="Fechar"><svg class="ico"><use href="#i-close"/></svg></button>
-    </header>
-    <div class="dm__body" id="dmBody" aria-live="polite"></div>
-    <div class="dm__chips" id="dmChips"></div>
-    <form class="dm__form" id="dmForm" autocomplete="off">
-      <input id="dmInput" type="text" placeholder="Mensagem…" aria-label="Escreva uma mensagem" maxlength="200">
-      <button class="btn btn--primary" type="submit">Enviar</button>
-    </form>
-  </div>
-</div>
-
-<!-- Barra do modo apresentação -->
-<div class="present" id="presentBar" hidden>
-  <button class="present__btn" type="button" id="presentPrev" aria-label="Seção anterior"><svg class="ico"><use href="#i-left"/></svg></button>
-  <div class="present__info"><span id="presentStep">1/6 · Perfil</span><span class="present__time"><svg class="ico ico--xs"><use href="#i-clock"/></svg> <span id="presentTime">00:00</span></span></div>
-  <button class="present__btn" type="button" id="presentNext" aria-label="Próxima seção"><svg class="ico"><use href="#i-right"/></svg></button>
-</div>
-
-<!-- Notificações -->
+<!-- MENSAGENS E SOBRE -->
+<style>
+.box{width:min(480px,calc(100vw - 32px));max-height:86vh;background:var(--el2);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.box h2{font-size:16px;text-align:center;margin:0;padding:12px 48px;border-bottom:1px solid #363636;position:relative}
+.box h2 button{position:absolute;right:6px;top:2px;width:40px;height:40px;display:grid;place-items:center}
+.bscroll{overflow-y:auto;padding:16px 20px}
+.abt{display:grid;justify-items:center;gap:6px;text-align:center;padding:10px 0 18px;border-bottom:1px solid #363636;margin-bottom:12px}
+.abt img{width:78px;height:78px;border-radius:50%}
+.arow{display:flex;gap:14px;padding:10px 0;align-items:flex-start}
+.arow .ico{margin-top:2px}
+.arow small{display:block;color:var(--mut)}
+.bscroll ol{padding-left:1.2em;display:grid;gap:8px;font-size:13px;color:#d6d6d6}
+.bscroll ol a{overflow-wrap:anywhere}
+.bscroll h3{font-size:14px;margin:18px 0 6px}
+.bscroll .nt{font-size:13px;color:#d6d6d6}
+.chat{display:flex;flex-direction:column;gap:6px;min-height:200px}
+.bub{max-width:78%;padding:8px 12px;border-radius:18px;font-size:14px;align-self:flex-start;background:#363636}
+.bub.me{align-self:flex-end;background:var(--acc);color:#140904}
+.cin{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #363636}
+.cin input{flex:1;height:44px;border-radius:22px;border:1px solid #444;background:transparent;color:var(--ink);padding:0 16px;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.cin button{color:var(--acc2);font-weight:600;padding:0 8px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:#f5f5f5;color:#000;padding:10px 16px;border-radius:8px;font-weight:600;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:200;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:767px){.toast{bottom:70px}}
+</style>
+<div class="ov" id="boxOv" role="dialog" aria-modal="true" aria-label="Janela"><div class="box" id="box"></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="script.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
